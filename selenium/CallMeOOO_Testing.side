@@ -1,0 +1,119 @@
+{
+  "id": "ab4b2334-9174-40fc-b17d-8bcbecedeb28",
+  "version": "2.0",
+  "name": "CallMeOOO_Testing",
+  "url": "https://apps-dev.callmeooo.com",
+  "tests": [{
+    "id": "bece6217-5194-46dc-a065-754f23af26a9",
+    "name": "Login",
+    "commands": [{
+      "id": "d3fd566e-8984-4f63-aef5-6a2bc6c262d3",
+      "comment": "",
+      "command": "open",
+      "target": "/callmeooo/4healths",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "cafb982b-7d7b-439c-b37c-50d7d00b13cb",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "932x816",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "ccf9459b-83eb-4135-be2a-2c2bbd44e46e",
+      "comment": "",
+      "command": "click",
+      "target": "id=lp-login-button",
+      "targets": [
+        ["id=lp-login-button", "id"],
+        ["css=#lp-login-button", "css:finder"],
+        ["xpath=//button[@id='lp-login-button']", "xpath:attributes"],
+        ["xpath=//section[@id='lp-hero']/div[3]/div[2]/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Login')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "2b3abcfb-138d-41ee-b088-b3e5a8bb845f",
+      "comment": "",
+      "command": "click",
+      "target": "id=username",
+      "targets": [
+        ["id=username", "id"],
+        ["name=username", "name"],
+        ["css=#username", "css:finder"],
+        ["xpath=//input[@id='username']", "xpath:attributes"],
+        ["xpath=//form[@id='kc-form-login']/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f4089da7-022e-4335-be48-d1ba55bd8b02",
+      "comment": "",
+      "command": "type",
+      "target": "id=username",
+      "targets": [
+        ["id=username", "id"],
+        ["name=username", "name"],
+        ["css=#username", "css:finder"],
+        ["xpath=//input[@id='username']", "xpath:attributes"],
+        ["xpath=//form[@id='kc-form-login']/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "8977002911"
+    }, {
+      "id": "5d3cf6c6-d2cf-4775-8775-00a91adf4b32",
+      "comment": "",
+      "command": "click",
+      "target": "id=password",
+      "targets": [
+        ["id=password", "id"],
+        ["name=password", "name"],
+        ["css=#password", "css:finder"],
+        ["xpath=//input[@id='password']", "xpath:attributes"],
+        ["xpath=//form[@id='kc-form-login']/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2c379122-78eb-482d-950f-bfa1a81ff2b8",
+      "comment": "",
+      "command": "type",
+      "target": "id=password",
+      "targets": [
+        ["id=password", "id"],
+        ["name=password", "name"],
+        ["css=#password", "css:finder"],
+        ["xpath=//input[@id='password']", "xpath:attributes"],
+        ["xpath=//form[@id='kc-form-login']/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "Test@123"
+    }, {
+      "id": "8bff07cf-7092-4e3c-8ce2-9eea2b326808",
+      "comment": "",
+      "command": "sendKeys",
+      "target": "id=password",
+      "targets": [
+        ["id=password", "id"],
+        ["name=password", "name"],
+        ["css=#password", "css:finder"],
+        ["xpath=//input[@id='password']", "xpath:attributes"],
+        ["xpath=//form[@id='kc-form-login']/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "${KEY_ENTER}"
+    }]
+  }],
+  "suites": [{
+    "id": "0c67b959-a4cc-45f0-b138-d9509acbe3a9",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["bece6217-5194-46dc-a065-754f23af26a9"]
+  }],
+  "urls": ["https://apps-dev.callmeooo.com/"],
+  "plugins": []
+}
