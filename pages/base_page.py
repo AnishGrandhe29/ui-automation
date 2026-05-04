@@ -8,9 +8,10 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, 15)
 
-    def wait_for_element(self, locator):
+    def wait_for_element(self, locator, timeout=None):
+        wait = WebDriverWait(self.driver, timeout) if timeout else self.wait
         try:
-            return self.wait.until(EC.visibility_of_element_located(locator))
+            return wait.until(EC.visibility_of_element_located(locator))
         except TimeoutException:
             allure.attach(self.driver.get_screenshot_as_png(), name="Timeout_Failure", attachment_type=allure.attachment_type.PNG)
             raise

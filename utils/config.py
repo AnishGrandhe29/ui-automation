@@ -17,5 +17,10 @@ class Config:
     BASE_URL = URLS.get(ENV, URLS["dev"])
     TEST_USER = os.getenv("TEST_USER")
     TEST_PASSWORD = os.getenv("TEST_PASSWORD")
+    
+    REG_FIRST_NAME = os.getenv("REG_FIRST_NAME", "Auto")
+    REG_LAST_NAME = os.getenv("REG_LAST_NAME", "Test")
+    REG_FINAL_PASSWORD = os.getenv("REG_FINAL_PASSWORD", "Test@123")
+    
     BROWSER = os.getenv("BROWSER", "chrome")
     HEADLESS = os.getenv("HEADLESS", "false").lower() == "true"

@@ -20,3 +20,7 @@ assets/screenshots/
 # IDE
 .vscode/
 .idea/
+
+ooo-ui/
+node_modules/
+.selenium-cache/
