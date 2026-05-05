@@ -72,15 +72,16 @@ pipeline {
             steps {
                 script {
                     def allureExe = isUnix() ? "${env.ALLURE_HOME}/bin/allure" : "${env.ALLURE_HOME}\\bin\\allure.bat"
-                    def combineCmd = isUnix() ? "./venv/bin/allure-combine" : ".\\venv\\Scripts\\allure-combine"
+                    // Use python -m allure_combine - Windows pip does not create a standalone .exe for allure-combine
+                    def venvPython = isUnix() ? "./venv/bin/python3" : ".\\venv\\Scripts\\python.exe"
 
                     echo "Generating Allure Report..."
                     if (isUnix()) {
                         sh "${allureExe} generate allure-results --clean -o allure-report"
-                        sh "${combineCmd} allure-report"
+                        sh "${venvPython} -m allure_combine allure-report"
                     } else {
-                        powershell "${allureExe} generate allure-results --clean -o allure-report"
-                        powershell "${combineCmd} allure-report"
+                        powershell "& '${allureExe}' generate allure-results --clean -o allure-report"
+                        powershell "& '${venvPython}' -m allure_combine allure-report"
                     }
                 }
             }
