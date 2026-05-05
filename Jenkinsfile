@@ -37,31 +37,32 @@ pipeline {
                 script {
                     // Full path required - Jenkins runs as a system service without user PATH
                     def pythonCmd = isUnix() ? "python3" : "C:\\Users\\grand\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
-                    def pipCmd = isUnix() ? "./venv/bin/pip" : ".\\venv\\Scripts\\pip"
+                    // Use venv python directly for all subsequent pip/pytest calls
+                    def venvPython = isUnix() ? "./venv/bin/python3" : ".\\venv\\Scripts\\python.exe"
                     def pytestCmd = isUnix() ? "./venv/bin/pytest" : ".\\venv\\Scripts\\pytest"
 
                     // Print Python version for debugging
                     if (isUnix()) sh "${pythonCmd} --version"
-                    else powershell "${pythonCmd} --version"
+                    else powershell "& '${pythonCmd}' --version"
 
                     // Create virtual environment if it doesn't exist
                     if (!fileExists('venv')) {
                         if (isUnix()) sh "${pythonCmd} -m venv venv"
-                        else powershell "${pythonCmd} -m venv venv"
+                        else powershell "& '${pythonCmd}' -m venv venv"
                     }
 
-                    // Upgrade pip
-                    if (isUnix()) sh "${pipCmd} install --upgrade pip"
-                    else powershell "${pipCmd} install --upgrade pip"
+                    // Upgrade pip using python -m pip (required for pip 25+)
+                    if (isUnix()) sh "${venvPython} -m pip install --upgrade pip"
+                    else powershell "& '${venvPython}' -m pip install --upgrade pip"
 
-                    // Install dependencies
-                    if (isUnix()) sh "${pipCmd} install -r requirements.txt"
-                    else powershell "${pipCmd} install -r requirements.txt"
+                    // Install dependencies using venv python
+                    if (isUnix()) sh "${venvPython} -m pip install -r requirements.txt"
+                    else powershell "& '${venvPython}' -m pip install -r requirements.txt"
 
                     // Run tests - catchError ensures pipeline continues even if tests fail
                     catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-                        if (isUnix()) sh "${pytestCmd} --alluredir=allure-results"
-                        else powershell "${pytestCmd} --alluredir=allure-results"
+                        if (isUnix()) sh "${venvPython} -m pytest --alluredir=allure-results"
+                        else powershell "& '${venvPython}' -m pytest --alluredir=allure-results"
                     }
                 }
             }
