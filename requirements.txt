@@ -7,3 +7,4 @@ pytest-xdist==3.5.0
 pytest-rerunfailures==13.0
 pandas
 openpyxl
+allure-combine

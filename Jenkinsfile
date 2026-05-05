@@ -45,11 +45,9 @@ pipeline {
                     if (isUnix()) sh "${pythonCmd} --version"
                     else powershell "& '${pythonCmd}' --version"
 
-                    // Create virtual environment if it doesn't exist
-                    if (!fileExists('venv')) {
-                        if (isUnix()) sh "${pythonCmd} -m venv venv"
-                        else powershell "& '${pythonCmd}' -m venv venv"
-                    }
+                    // Always recreate venv to ensure requirements.txt changes are picked up
+                    if (isUnix()) sh "${pythonCmd} -m venv venv"
+                    else powershell "& '${pythonCmd}' -m venv venv"
 
                     // Upgrade pip using python -m pip (required for pip 25+)
                     if (isUnix()) sh "${venvPython} -m pip install --upgrade pip"
@@ -72,16 +70,16 @@ pipeline {
             steps {
                 script {
                     def allureExe = isUnix() ? "${env.ALLURE_HOME}/bin/allure" : "${env.ALLURE_HOME}\\bin\\allure.bat"
-                    // Use python -m allure_combine - Windows pip does not create a standalone .exe for allure-combine
-                    def venvPython = isUnix() ? "./venv/bin/python3" : ".\\venv\\Scripts\\python.exe"
+                    // allure-combine installs as allure-combine.exe on Windows
+                    def combineExe = isUnix() ? "./venv/bin/allure-combine" : ".\\venv\\Scripts\\allure-combine.exe"
 
                     echo "Generating Allure Report..."
                     if (isUnix()) {
                         sh "${allureExe} generate allure-results --clean -o allure-report"
-                        sh "${venvPython} -m allure_combine allure-report"
+                        sh "${combineExe} allure-report"
                     } else {
                         powershell "& '${allureExe}' generate allure-results --clean -o allure-report"
-                        powershell "& '${venvPython}' -m allure_combine allure-report"
+                        powershell "& '${combineExe}' allure-report"
                     }
                 }
             }
