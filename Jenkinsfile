@@ -35,8 +35,8 @@ pipeline {
         stage('Setup & Run Tests') {
             steps {
                 script {
-                    // Use full path because Jenkins service doesn't inherit user PATH
-                    def pythonCmd = isUnix() ? "python3" : "C:\\Windows\\py.exe"
+                    // Full path required - Jenkins runs as a system service without user PATH
+                    def pythonCmd = isUnix() ? "python3" : "C:\\Users\\grand\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
                     def pipCmd = isUnix() ? "./venv/bin/pip" : ".\\venv\\Scripts\\pip"
                     def pytestCmd = isUnix() ? "./venv/bin/pytest" : ".\\venv\\Scripts\\pytest"
 
