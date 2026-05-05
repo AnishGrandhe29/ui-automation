@@ -37,12 +37,11 @@ stages {
         steps {
             script {
 
-                // ✅ FIX: Better Python detection
                 def pythonCmd = isUnix() ? "python3" : "py"
                 def pipCmd = isUnix() ? "./venv/bin/pip" : ".\\venv\\Scripts\\pip"
                 def pytestCmd = isUnix() ? "./venv/bin/pytest" : ".\\venv\\Scripts\\pytest"
 
-                // ✅ DEBUG (very important)
+                // Debug
                 if (isUnix()) {
                     sh "${pythonCmd} --version"
                 } else {
@@ -55,7 +54,7 @@ stages {
                     else powershell "${pythonCmd} -m venv venv"
                 }
 
-                // Upgrade pip (prevents many failures)
+                // Upgrade pip
                 if (isUnix()) sh "${pipCmd} install --upgrade pip"
                 else powershell "${pipCmd} install --upgrade pip"
 
