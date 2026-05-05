@@ -37,3 +37,27 @@ class BasePage:
 
     def js_click(self, element):
         self.driver.execute_script("arguments[0].click();", element)
+
+    def _select_dropdown(self, trigger_locator, option_text: str):
+        """
+        Robust helper for custom React Dropdowns (Radix UI).
+        1. Clicks the trigger.
+        2. Waits for the portal content to appear.
+        3. Clicks the option matching the text.
+        """
+        # 1. Click the trigger
+        trigger = self.wait.until(EC.element_to_be_clickable(trigger_locator))
+        self.js_click(trigger)
+
+        # 2. Find the option in the portal (often appended to body)
+        # Radix items usually have role='menuitem' or role='option'
+        option_xpath = (By.XPATH, f"//div[@role='menuitem' or @role='option' or contains(@class, 'MenuItem')][normalize-space()='{option_text}']")
+        
+        try:
+            option_el = self.wait.until(EC.element_to_be_clickable(option_xpath))
+            self.js_click(option_el)
+        except TimeoutException:
+            # Fallback: try finding by text anywhere in a visible popover/portal
+            fallback_xpath = (By.XPATH, f"//*[contains(@data-radix-portal, '')]//*[normalize-space()='{option_text}']")
+            option_el = self.wait.until(EC.element_to_be_clickable(fallback_xpath))
+            self.js_click(option_el)

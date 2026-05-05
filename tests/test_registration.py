@@ -1,6 +1,10 @@
 import pytest
 import time
 import os
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException
 from pages.registration_page import RegistrationPage
 from pages.mailinator_page import MailinatorPage
 from pages.login_page import LoginPage
@@ -9,7 +13,36 @@ from utils.excel_utils import ExcelUtils
 from utils.config import Config
 from utils.data_generator import get_next_test_data
 
-@pytest.mark.usefixtures("driver_setup")
+
+def _ensure_logged_out(driver, base_url):
+    """
+    If the app is already showing the dashboard (user is logged in),
+    navigate to the logout endpoint so the landing page becomes visible.
+    This satisfies the requirement: 'before registration, logout first if logged in'.
+    """
+    driver.get(base_url)
+    try:
+        # If the landing page Login/Register buttons are already visible — we're good
+        WebDriverWait(driver, 5).until(
+            EC.presence_of_element_located((By.ID, "lp-register-button"))
+        )
+        print("Status: User is logged out — landing page is visible.")
+    except TimeoutException:
+        # Already logged in — trigger logout via Keycloak redirect
+        print("Status: User is already logged in — logging out first...")
+        logout_url = (
+            "https://auth-dev.callmeooo.com/auth/realms/4healths/protocol/openid-connect/logout"
+            "?redirect_uri=https%3A%2F%2Fapps-dev.callmeooo.com%2Fcallmeooo%2F4healths"
+        )
+        driver.get(logout_url)
+        # Wait until we're back on the landing page
+        WebDriverWait(driver, 15).until(
+            EC.presence_of_element_located((By.ID, "lp-register-button"))
+        )
+        print("Status: Logout successful — landing page visible.")
+
+
+@pytest.mark.usefixtures("fresh_driver_setup")
 class TestRegistration:
     """
     E2E Registration Suite
@@ -26,7 +59,8 @@ class TestRegistration:
         login_page = LoginPage(self.driver)
         reset_page = PasswordResetPage(self.driver)
 
-        # 2. Sequential Registration with Conflict Handling
+        # 2. Ensure we start from the landing page (logged out)
+        _ensure_logged_out(self.driver, base_url)
         max_retries = 10 # Increased retries for robustness
         registered = False
         mobile, email, inbox_name = None, None, None
