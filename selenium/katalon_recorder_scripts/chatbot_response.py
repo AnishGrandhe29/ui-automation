@@ -1,0 +1,63 @@
+# -*- coding: utf-8 -*-
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.ui import Select
+from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import NoAlertPresentException
+import unittest, time, re
+
+class AppDynamicsJob16(unittest.TestCase):
+    def setUp(self):
+        # AppDynamics will automatically override this web driver
+        # as documented in https://docs.appdynamics.com/display/PRO44/Write+Your+First+Script
+        self.driver = webdriver.Firefox()
+        self.driver.implicitly_wait(30)
+        self.base_url = "https://www.google.com/"
+        self.verificationErrors = []
+        self.accept_next_alert = True
+    
+    def test_app_dynamics_job(self):
+        driver = self.driver
+        driver.get("https://apps-dev.callmeooo.com/callmeooo/4healths")
+        driver.find_element_by_id("lp-login-button").click()
+        driver.get("https://auth-dev.callmeooo.com/auth/realms/4healths/protocol/openid-connect/auth?client_id=trovity-frontend&redirect_uri=https%3A%2F%2Fapps-dev.callmeooo.com%2Fcallmeooo%2F4healths&state=4c36bd08-5170-4981-93d6-76fd7cdd7297&response_mode=fragment&response_type=code&scope=openid&nonce=151ba956-7860-49e1-b8d7-6efd52c90854&code_challenge=9-zVPfE8JHl1pL8Qm-FG3AXXBb-c8fHkkT8RjPCV34s&code_challenge_method=S256")
+        driver.find_element_by_id("username").clear()
+        driver.find_element_by_id("username").send_keys("919573464433")
+        driver.find_element_by_id("password").click()
+        driver.find_element_by_id("password").clear()
+        driver.find_element_by_id("password").send_keys("Anuj@123")
+        driver.find_element_by_id("kc-login").click()
+        driver.get("https://apps-dev.callmeooo.com/callmeooo/4healths#state=4c36bd08-5170-4981-93d6-76fd7cdd7297&session_state=dbb214e8-bd16-4668-bc91-029518f1f989&iss=https%3A%2F%2Fauth-dev.callmeooo.com%2Fauth%2Frealms%2F4healths&code=a51696ab-a386-4813-96d6-20cffc028765.dbb214e8-bd16-4668-bc91-029518f1f989.b9542bff-f01d-44e2-a34d-815888d87969")
+        driver.get("https://apps-dev.callmeooo.com/callmeooo/home")
+        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/section/div[2]/div/button").click()
+        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div/div[3]/button").click()
+    
+    def is_element_present(self, how, what):
+        try: self.driver.find_element(by=how, value=what)
+        except NoSuchElementException as e: return False
+        return True
+    
+    def is_alert_present(self):
+        try: self.driver.switch_to_alert()
+        except NoAlertPresentException as e: return False
+        return True
+    
+    def close_alert_and_get_its_text(self):
+        try:
+            alert = self.driver.switch_to_alert()
+            alert_text = alert.text
+            if self.accept_next_alert:
+                alert.accept()
+            else:
+                alert.dismiss()
+            return alert_text
+        finally: self.accept_next_alert = True
+    
+    def tearDown(self):
+        # To know more about the difference between verify and assert,
+        # visit https://www.seleniumhq.org/docs/06_test_design_considerations.jsp#validating-results
+        self.assertEqual([], self.verificationErrors)
+
+if __name__ == "__main__":
+    unittest.main()
