@@ -5,7 +5,10 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import Select
 from selenium.common.exceptions import NoSuchElementException
 from selenium.common.exceptions import NoAlertPresentException
-import unittest, time, re
+import unittest
+import time
+import re
+
 
 class AppDynamicsJob(unittest.TestCase):
     def setUp(self):
@@ -16,7 +19,7 @@ class AppDynamicsJob(unittest.TestCase):
         self.base_url = "https://www.google.com/"
         self.verificationErrors = []
         self.accept_next_alert = True
-    
+
     def test_app_dynamics_job(self):
         driver = self.driver
         driver.get("https://apps-dev.callmeooo.com/callmeooo/4healths")
@@ -28,36 +31,58 @@ class AppDynamicsJob(unittest.TestCase):
         driver.find_element_by_id("password").clear()
         driver.find_element_by_id("password").send_keys("Anuj@123")
         driver.find_element_by_id("kc-login").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div/div[4]/div[2]/div/div[2]/div[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div/div[4]/div[2]/div/div[2]/div[2]").click()
         driver.find_element_by_link_text("Community").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/button/span[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-        driver.find_element_by_xpath("//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
-    
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/button/span[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+        driver.find_element_by_xpath(
+            "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div[2]/div[2]/button[2]").click()
+
     def is_element_present(self, how, what):
-        try: self.driver.find_element(by=how, value=what)
-        except NoSuchElementException as e: return False
+        try:
+            self.driver.find_element(by=how, value=what)
+        except NoSuchElementException as e:
+            return False
         return True
-    
+
     def is_alert_present(self):
-        try: self.driver.switch_to_alert()
-        except NoAlertPresentException as e: return False
+        try:
+            self.driver.switch_to_alert()
+        except NoAlertPresentException as e:
+            return False
         return True
-    
+
     def close_alert_and_get_its_text(self):
         try:
             alert = self.driver.switch_to_alert()
@@ -67,12 +92,14 @@ class AppDynamicsJob(unittest.TestCase):
             else:
                 alert.dismiss()
             return alert_text
-        finally: self.accept_next_alert = True
-    
+        finally:
+            self.accept_next_alert = True
+
     def tearDown(self):
         # To know more about the difference between verify and assert,
         # visit https://www.seleniumhq.org/docs/06_test_design_considerations.jsp#validating-results
         self.assertEqual([], self.verificationErrors)
+
 
 if __name__ == "__main__":
     unittest.main()
