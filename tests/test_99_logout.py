@@ -9,9 +9,9 @@ def test_logout(driver, base_url):
     
     driver.click_profile_circle()
     
-    # Click Logout button
-    logout_btn_xpath = "//div[@id='root']/div/div/div/main/section/div/div/div[2]/div/div/div[4]/div/div[2]/div/button/div/div"
-    driver.find_element(By.XPATH, logout_btn_xpath).click()
+    # Click Logout button (id: signout-button)
+    logout_btn = driver.find_element(By.ID, "signout-button")
+    driver.execute_script("arguments[0].click();", logout_btn)
     
     # Handle the alert
     time.sleep(2)
@@ -25,3 +25,10 @@ def test_logout(driver, base_url):
     # Verify logout (e.g. redirected to login page)
     time.sleep(3)
     assert "login" in driver.current_url.lower() or "4healths" in driver.current_url.lower()
+
+
+# with ids
+"""
+- Click on sign out (id: signout-button)
+- Accept browser alert
+"""

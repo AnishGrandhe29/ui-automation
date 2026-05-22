@@ -1,4 +1,5 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 import time
 
 def test_chatbot_response(driver, base_url):
@@ -16,17 +17,14 @@ def test_chatbot_response(driver, base_url):
         driver.execute_script("arguments[0].click();", assistant_card)
     time.sleep(3)
     
-    # 2. Click a quick suggestion question to send a message (e.g. "Reducing Insurance Premium")
-    try:
-        suggestion_btn = driver.find_element(By.XPATH, "//div[@id='root']/div/div/div/main/section/div/div/div/div/div[2]/div/div[3]/button")
-        driver.execute_script("arguments[0].click();", suggestion_btn)
-    except Exception as e:
-        print("Clicking suggestion button fallback:", e)
-        suggestion_btn = driver.find_element(By.XPATH, "//button[contains(., 'Reducing') or contains(., 'premium')]")
-        driver.execute_script("arguments[0].click();", suggestion_btn)
+    # 2. Click on chat text box (id: chat-message-input) and input "Hi"
+    chat_input = driver.find_element(By.ID, "chat-message-input")
+    chat_input.click()
+    chat_input.send_keys("Hi")
+    chat_input.send_keys(Keys.ENTER)
         
-    print("Sent suggestion message. Waiting 10 seconds for chatbot response...")
-    time.sleep(10)
+    print("Sent message. Waiting 4 seconds for chatbot response...")
+    time.sleep(4)
     
     # 3. Verify the chatbot response is shown (last message must have 'justify-start' class)
     messages = driver.find_elements(By.XPATH, "//div[contains(@class, 'flex justify-start') or contains(@class, 'flex justify-end')]")
@@ -38,3 +36,18 @@ def test_chatbot_response(driver, base_url):
     
     assert "justify-start" in last_message_class, f"Chatbot response is not the last message! Got: {last_message_class}"
     print("SUCCESS: Chatbot response is successfully displayed as the last message!")
+
+
+# with ids
+"""
+- Click on rabbit button (no id)
+- Click on chat text box (id: chat-message-input)
+- Input text "Hi"
+- Click keyboard enter key.
+- Wait for 4 sec
+- Wait for chatbot response
+- If response visible mark as passed
+"""
+
+
+

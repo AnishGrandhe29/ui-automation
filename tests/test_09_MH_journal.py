@@ -17,7 +17,7 @@ def test_MH_journal(driver, base_url):
         driver.execute_script("arguments[0].click();", mental_health_card)
     time.sleep(3)
     
-    # Row 3: Click Journal Card (Using robust XPath to locate the Start button next to Journal Writing)
+    # Row 3: Click Start button on Journal Card (Using robust XPath to locate the Start button next to Journal Writing)
     try:
         journal_card = driver.find_element(By.XPATH, "//h4[contains(text(), 'Journal Writing')]/parent::div/following-sibling::button")
         driver.execute_script("arguments[0].click();", journal_card)
@@ -33,13 +33,13 @@ def test_MH_journal(driver, base_url):
             driver.execute_script("arguments[0].click();", journal_card)
     time.sleep(3)
     
-    # Row 4: Click Correct Mode Button inside Journal (Exact XPath from user instruction)
-    create_btn = driver.find_element(By.XPATH, "//div[@id='root']/div/div/div/main/section/div/div/div/div[3]/div/div/div/div/div/button[2]")
+    # Row 4: Click Correct Mode Button inside Journal using ID
+    create_btn = driver.find_element(By.ID, "gratitude-journal-take-my-time-btn")
     driver.execute_script("arguments[0].click();", create_btn)
     time.sleep(3)
     
-    # Row 5: Textarea (Located robustly by Tag Name)
-    textarea = driver.find_element(By.TAG_NAME, "textarea")
+    # Row 5: Textarea using ID
+    textarea = driver.find_element(By.ID, "gratitude-journal-entry-input")
     textarea.click()
     time.sleep(1)
     
@@ -67,7 +67,7 @@ def test_MH_journal(driver, base_url):
         element.dispatchEvent(new Event('input', { bubbles: true }));
         element.dispatchEvent(new Event('change', { bubbles: true }));
     """, textarea, lorem_ipsum)
-    time.sleep(2)
+    time.sleep(1)
     
     # Append space to physically trigger any React change observers
     try:
@@ -78,7 +78,7 @@ def test_MH_journal(driver, base_url):
         print("ActionChains space click failed:", e)
     time.sleep(2)
     
-    # Row 7: Click Submit Button (Original XPath as primary, text fallback)
+    # Row 7: Click Submit(save entry) Button (Original XPath as primary, text fallback)
     try:
         submit_btn = driver.find_element(By.XPATH, "//div[@id='root']/div/div/div/main/section/div/div/div[3]/div/div/div[2]/div[3]/div[2]/button/span")
         driver.execute_script("arguments[0].click();", submit_btn)
@@ -90,7 +90,7 @@ def test_MH_journal(driver, base_url):
         except Exception:
             submit_btn = driver.find_element(By.XPATH, "//*[contains(text(), 'Submit') or contains(text(), 'Save')]/parent::button")
             driver.execute_script("arguments[0].click();", submit_btn)
-    time.sleep(5)
+    time.sleep(1.5)
     
     # Conditional streak & toast validation
     day_streak_elements = driver.find_elements(By.XPATH, "//*[contains(text(), 'day streak')]")
@@ -106,7 +106,7 @@ def test_MH_journal(driver, base_url):
             print("Clicking exact CONTINUE button failed, using text fallback:", e)
             continue_btn = driver.find_element(By.XPATH, "//*[normalize-space(text())='CONTINUE' or normalize-space(text())='Continue']")
             driver.execute_script("arguments[0].click();", continue_btn)
-        time.sleep(2)
+        time.sleep(0.5)
         print("Successfully clicked CONTINUE button.")
     else:
         print("Day streak popup not visible. Verifying successful submission via the green toast notification...")
@@ -116,3 +116,15 @@ def test_MH_journal(driver, base_url):
             print("Green toast is successfully displayed!")
         except Exception as toast_err:
             print("Could not verify green toast, doing final fallback check:", toast_err)
+
+
+# with ids
+"""
+- Open mental health card (no id)
+- Click start journal writing (no id)
+- Click correct mode button (id: gratitude-journal-take-my-time-btn)
+- Click on text area (id: gratitude-journal-entry-input)
+- Type text (Lorem ipsum 200 words)
+- Click save entry button (no id)
+- Click continue if streak popup appears (no id)
+"""
