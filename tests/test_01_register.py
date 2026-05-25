@@ -7,7 +7,7 @@ from utils.csv_utils import CSVUtils
 
 def test_register(driver, base_url):
     driver.get(base_url)
-    time.sleep(3)
+    time.sleep(1.5)
     
     # 1. Click Register button
     try:
@@ -17,7 +17,7 @@ def test_register(driver, base_url):
         register_btn = driver.find_element(By.XPATH, "//div[contains(@class, 'flex')]//button[2]")
         driver.execute_script("arguments[0].click();", register_btn)
         
-    time.sleep(2) 
+    time.sleep(0.5) 
     
     # Helper to clear and send keys
     def clear_and_send(element, text):
@@ -57,7 +57,7 @@ def test_register(driver, base_url):
         mobile_input = driver.find_element(By.NAME, "mobile")
         clear_and_send(mobile_input, mobile)
         
-        time.sleep(1)
+        time.sleep(0.5)
         
         # Click Create Account simulating a real mouse click using ActionChains
         from selenium.webdriver.common.action_chains import ActionChains
@@ -76,7 +76,7 @@ def test_register(driver, base_url):
                 create_btn = driver.find_element(By.XPATH, "//button[contains(text(), 'Create Account')]")
                 driver.execute_script("arguments[0].click();", create_btn)
             
-        time.sleep(3)
+        time.sleep(0.5)
         
         # Check if "already exists" error is displayed on the screen
         try:
@@ -108,7 +108,7 @@ def test_register(driver, base_url):
     try:
         popup_btn = driver.find_element(By.XPATH, "//div[@id='lp-root']/div[2]/div/div/div/div/div/button")
         driver.execute_script("arguments[0].click();", popup_btn)
-        time.sleep(2)
+        time.sleep(1)
     except Exception as e:
         print("No post-registration confirmation popup button found or needed:", e)
 
@@ -121,14 +121,14 @@ def test_register(driver, base_url):
     driver.switch_to.window(driver.window_handles[1])
     
     driver.get("https://www.mailinator.com/")
-    time.sleep(3)
+    time.sleep(2)
     
     inbox_name = f"user{mobile}"
     search_input = driver.find_element(By.ID, "search")
     search_input.clear()
     search_input.send_keys(inbox_name)
     driver.find_element(By.XPATH, "//button[@value='Search for public inbox for free']").click()
-    time.sleep(5)
+    time.sleep(2)
     
     temp_pass = None
     # Keep refreshing after 10 seconds for up to 1 min (6 attempts)
@@ -137,21 +137,21 @@ def test_register(driver, base_url):
             # Locate cell containing "ooO welcomes you"
             email_td = driver.find_element(By.XPATH, "//td[contains(text(), 'ooO welcomes you') or contains(text(), 'welcomes you') or contains(text(), 'Welcome') or contains(text(), 'ooO')]")
             email_td.click()
-            time.sleep(3)
+            time.sleep(1)
             break
         except Exception as e:
             print(f"Attempt {attempt+1}: Welcome email not found yet. Waiting 10 seconds before refresh...")
-            time.sleep(10)
+            time.sleep(5)
             try:
                 inbox_input = driver.find_element(By.ID, "inbox_field")
                 inbox_input.clear()
                 inbox_input.send_keys(inbox_name)
                 driver.find_element(By.XPATH, "//button[@onclick=\"subInbox($('#inbox_field').val());\"]").click()
-                time.sleep(5)
+                time.sleep(0.5)
             except Exception as refresh_err:
                 print("Failed to click relocated GO button, refreshing page instead:", refresh_err)
                 driver.refresh()
-                time.sleep(5)
+                time.sleep(1.5)
             
     # Switch to iframe to extract password
     try:

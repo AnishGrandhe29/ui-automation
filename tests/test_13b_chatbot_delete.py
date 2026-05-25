@@ -5,29 +5,27 @@ def test_chatbot_delete(driver, base_url):
     print("Starting chatbot delete test from the current state...")
     time.sleep(1)
     
-    # Locate the scrollable container
-    container_xpath = "//*[contains(@class, 'flex-1') and contains(@class, 'overflow-y-auto') and contains(@class, 'bg-[var(--muted-color)]')]"
-    container = driver.find_element(By.XPATH, container_xpath)
-    
-    # Find the first div 'group relative flex items-center'
-    first_session_div = container.find_element(By.XPATH, ".//div[contains(@class, 'group') and contains(@class, 'relative') and contains(@class, 'flex') and contains(@class, 'items-center')]")
-    
-    # Click the main session button first to make it active and show the three dots
-    try:
-        session_btn = first_session_div.find_element(By.XPATH, ".//button[contains(@class, 'text-left') or @title]")
-        driver.execute_script("arguments[0].click();", session_btn)
-    except Exception as e:
-        print("Failed to click main session button:", e)
+    # Click on chat session
+    session_btn = driver.find_element(By.ID, "chat-session-1506948895438598144")
+    driver.execute_script("arguments[0].click();", session_btn)
     time.sleep(1)
     
-    # Find 'Session options' button and click it
-    session_options_btn = first_session_div.find_element(By.XPATH, ".//button[@aria-label='Session options' or contains(@id, 'radix-')]")
+    # Click on chat session options button
+    session_options_btn = driver.find_element(By.ID, "chat-session-options-btn-1506948895438598144")
     driver.execute_script("arguments[0].click();", session_options_btn)
     time.sleep(1)
     
-    # Find 'Delete' option (div with role='menuitem') and click it
-    delete_option = driver.find_element(By.XPATH, "//div[@role='menuitem' and contains(., 'Delete')]")
+    # click delete session button
+    delete_option = driver.find_element(By.ID, "chat-session-delete-btn-1506948895438598144")
     driver.execute_script("arguments[0].click();", delete_option)
     time.sleep(2)
     
     print("SUCCESS: Session deleted successfully!")
+
+
+# with ids
+"""
+- Click on chat session (id: chat-session-1506948895438598144)
+- Click on chat session options button (id: chat-session-options-btn-1506948895438598144)
+- click delete session button (id: chat-session-delete-btn-1506948895438598144)
+"""

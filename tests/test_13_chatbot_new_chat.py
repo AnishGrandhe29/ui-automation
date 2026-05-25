@@ -5,13 +5,9 @@ def test_chatbot_new_chat(driver, base_url):
     print("Starting new chat test directly from the current chatbot screen...")
     time.sleep(1)
     
-    # Directly click the 'Start a New Chat' button from the current active chatbot screen
-    try:
-        new_chat_btn = driver.find_element(By.XPATH, "//button[contains(text(), 'Start a New Chat') or contains(., 'Start a New Chat')]")
-        driver.execute_script("arguments[0].click();", new_chat_btn)
-    except Exception:
-        new_chat_btn = driver.find_element(By.XPATH, "//div[@id='root']/div/div/div/main/section/div/div/div/aside/div/button")
-        driver.execute_script("arguments[0].click();", new_chat_btn)
+    # Click the 'Start a New Chat' button using ID
+    new_chat_btn = driver.find_element(By.ID, "chat-history-new-chat-btn")
+    driver.execute_script("arguments[0].click();", new_chat_btn)
         
     print("Clicked Start a New Chat button. Waiting 2 seconds...")
     time.sleep(2)
@@ -27,3 +23,9 @@ def test_chatbot_new_chat(driver, base_url):
     
     assert "Try asking" in container_text, f"'Try asking' words not visible in container! Got: {container_text}"
     print("SUCCESS: 'Try asking' is successfully displayed inside the expected container class!")
+
+
+# with ids
+"""
+- click on new session button (id: chat-history-new-chat-btn)
+"""

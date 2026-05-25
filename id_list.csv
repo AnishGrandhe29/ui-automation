@@ -1,0 +1,80 @@
+button_name,file_name,test name,id
+Register Button,Hero.tsx,test_01_register.py, lp-register-button
+Create Account Button,RegistrationModal.tsx,test_01_register.py, na
+Login Button,Hero.tsx,test_02_login.py,lp-login-button
+Cyber Health Card,HealthCubesGrid.tsx,test_03_CH_pwned_password.py,na
+Mental Health Card,HealthCubesGrid.tsx,test_04_MH_Disc_test.py, na
+Mental Health Card,HealthCubesGrid.tsx,test_05_MH_GAD7.py, na
+Mental Health Card,HealthCubesGrid.tsx,test_06_MH_PHQ9.py, na
+Mental Health Card,HealthCubesGrid.tsx,test_07_MH_box_breathing.py, na
+Mental Health Card,HealthCubesGrid.tsx,test_08_MH_community.py, na
+Mental Health Card,HealthCubesGrid.tsx,test_09_MH_journal.py, na
+Mental Health Card,HealthCubesGrid.tsx,test_10_MH_meditation.py, na
+Mental Health Card,HealthCubesGrid.tsx,test_11_MH_wellbeing.py, na
+Password Input Field,PwnedPasswordChecker.tsx,test_03_CH_pwned_password.py, pwned-password-input
+Check Now Button,PwnedPasswordChecker.tsx,test_03_CH_pwned_password.py, pwned-password-check-btn
+Check Another Password Button,PwnedPasswordChecker.tsx,test_03_CH_pwned_password.py, pwned-check-another-btn
+Take DISC Assessment Button,MentalHealthDashboard.tsx,test_04_MH_Disc_test.py, take-disc-empty-state-btn
+Start DISC Assessment Button,OnboardingModal.tsx,test_04_MH_Disc_test.py,
+Start Activity Button,OnboardingModal.tsx,test_04_MH_Disc_test.py, 
+DISC Answer Option Button,OnboardingModal.tsx,test_04_MH_Disc_test.py, D I S C one for each
+Assessments Sidebar Link,Sidebar.tsx,test_05_MH_GAD7.py,
+Start GAD-7 Test Button,AssessmentsPage.tsx,test_05_MH_GAD7.py, start-gad7-btn
+GAD-7 Answer Option Button,AssessmentModal.tsx,test_05_MH_GAD7.py,
+Close Assessment Result Button,AssessmentModal.tsx,test_05_MH_GAD7.py,
+Assessments Sidebar Link,Sidebar.tsx,test_06_MH_PHQ9.py,
+Start PHQ-9 Test Button,AssessmentsPage.tsx,test_06_MH_PHQ9.py,
+PHQ-9 Answer Option Button,AssessmentModal.tsx,test_06_MH_PHQ9.py,
+Close Assessment Result Button,AssessmentModal.tsx,test_06_MH_PHQ9.py,
+Box Breathing Activity Card Button,MentalHealthDashboard.tsx,test_07_MH_box_breathing.py,
+Quick Calm Button,BoxBreathingModal.tsx,test_07_MH_box_breathing.py,
+Close Breathing Modal Button,BoxBreathingModal.tsx,test_07_MH_box_breathing.py,
+Community Sidebar Link,Sidebar.tsx,test_08_MH_community.py,
+Journal Writing Activity Card Button,MentalHealthDashboard.tsx,test_09_MH_journal.py,
+Journal Mode Selection Button,GratitudeJournalModal.tsx,test_09_MH_journal.py,
+Journal Body Textarea,GratitudeJournalModal.tsx,test_09_MH_journal.py,
+Save Journal Entry Button,GratitudeJournalModal.tsx,test_09_MH_journal.py,
+Continue Streak Modal Button,MentalStreakModal.tsx,test_09_MH_journal.py,
+Meditation Activity Card Button,MentalHealthDashboard.tsx,test_10_MH_meditation.py,
+Start Meditation Button,MeditationOverlay.tsx,test_10_MH_meditation.py,
+Pause Meditation Button,MeditationOverlay.tsx,test_10_MH_meditation.py,
+Assessments Sidebar Link,Sidebar.tsx,test_11_MH_wellbeing.py,
+Check Wellbeing Button,AssessmentsPage.tsx,test_11_MH_wellbeing.py,
+Wellbeing Quiz Answer Option,WellbeingMonitorModal.tsx,test_11_MH_wellbeing.py,
+Close Wellbeing Result Button,WellbeingMonitorModal.tsx,test_11_MH_wellbeing.py,
+Rabbit AI Chat Toggle Button,PostLoginLanding.tsx,test_12_chatbot_response.py,
+Suggested Question Prompt Button,ChatPanel.tsx,test_12_chatbot_response.py,
+Start a New Chat Button,ChatHistory.tsx,test_13_chatbot_new_chat.py,
+Session Row Select,ChatHistory.tsx,test_13a_chatbot_rename.py,
+Session Options Ellipsis Trigger,ChatHistory.tsx,test_13a_chatbot_rename.py,
+Rename Session Option,ChatHistory.tsx,test_13a_chatbot_rename.py,
+Session Rename Input,ChatHistory.tsx,test_13a_chatbot_rename.py,
+Session Row Select,ChatHistory.tsx,test_13b_chatbot_delete.py,
+Session Options Ellipsis Trigger,ChatHistory.tsx,test_13b_chatbot_delete.py,
+Delete Session Option,ChatHistory.tsx,test_13b_chatbot_delete.py,
+Header Theme Toggle Button,SidebarLayout.tsx,test_14_dark_light_mode.py,
+Theme Mode Switcher,SidebarLayout.tsx,test_14_dark_light_mode.py,
+Personal Details Tab,ProfileAnalysisForm.tsx,test_15_profile_personal_details.py,
+Date of Birth Input,ProfileAnalysisForm.tsx,test_15_profile_personal_details.py,
+Save Personal Details Button,ProfileAnalysisForm.tsx,test_15_profile_personal_details.py,
+Family Details Tab,ProfileAnalysisForm.tsx,test_16_profile_family_details.py,
+Dependent Full Name Input,ProfileAnalysisForm.tsx,test_16_profile_family_details.py,
+Dependent Relation Input,ProfileAnalysisForm.tsx,test_16_profile_family_details.py,
+Dependent Date of Birth Input,ProfileAnalysisForm.tsx,test_16_profile_family_details.py
+Save Family Details Button,ProfileAnalysisForm.tsx,test_16_profile_family_details.py,
+Finance Details Tab,ProfileAnalysisForm.tsx,test_17_profile_finance_details.py,
+Employment Type Dropdown,ProfileAnalysisForm.tsx,test_17_profile_finance_details.py,
+Active Loan Declaration Dropdown,ProfileAnalysisForm.tsx,test_17_profile_finance_details.py,
+Annual Income Input,ProfileAnalysisForm.tsx,test_17_profile_finance_details.py,
+Save Finance Details Button,ProfileAnalysisForm.tsx,test_17_profile_finance_details.py,
+Medical History Tab,ProfileAnalysisForm.tsx,test_18_profile_medical_history.py,
+Height Input,ProfileAnalysisForm.tsx,test_18_profile_medical_history.py,
+Weight Input,ProfileAnalysisForm.tsx,test_18_profile_medical_history.py,
+User Consent Terms Checkbox,ProfileAnalysisForm.tsx,test_18_profile_medical_history.py,
+Save Medical History Button,ProfileAnalysisForm.tsx,test_18_profile_medical_history.py,
+Login Reminders Toggle,NotificationSettings.tsx,test_19_profile_notifications.py,
+Policy Upload Reminder Toggle,NotificationSettings.tsx,test_19_profile_notifications.py,
+Policy Expiry Reminder Toggle,NotificationSettings.tsx,test_19_profile_notifications.py,
+Policy Expired Reminder Toggle,NotificationSettings.tsx,test_19_profile_notifications.py,
+Submit Notification Settings Button,NotificationSettings.tsx,test_19_profile_notifications.py,
+Sign Out Button,ProfilePage.tsx,test_99_logout.py,

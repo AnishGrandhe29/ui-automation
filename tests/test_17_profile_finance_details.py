@@ -1,4 +1,5 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 import time
 
 def test_profile_finance_details(driver, base_url):
@@ -8,64 +9,43 @@ def test_profile_finance_details(driver, base_url):
         driver.click_profile_circle()
         time.sleep(3)
         
-    # Click Finance Tab robustly with retries
-    time.sleep(2)
-    finance_tab = None
-    for _ in range(5):
-        try:
-            finance_tab = driver.find_element(By.XPATH, "//h4[contains(text(), 'Finance') or contains(text(), 'financial') or contains(., 'Finance')]")
-            driver.execute_script("arguments[0].click();", finance_tab)
-            break
-        except Exception:
-            time.sleep(1)
-            
-    if not finance_tab:
-        try:
-            finance_tab = driver.find_element(By.XPATH, "//*[contains(text(), 'Finance Details')]")
-            driver.execute_script("arguments[0].click();", finance_tab)
-        except Exception as e:
-            print("Fallback finance tab click:", e)
-            
+    # click on finance details tab (id: step-button-trovity-finance)
+    driver.find_element(By.ID, "step-button-trovity-finance").click()
     time.sleep(1)
     
-    # Handle dropdowns robustly without brittle static IDs
-    try:
-        dropdowns = driver.find_elements(By.XPATH, "//button[@role='combobox' or contains(@id, 'radix-')]")
-        if len(dropdowns) > 0:
-            driver.execute_script("arguments[0].click();", dropdowns[0])
-            time.sleep(0.5)
-            option = driver.find_element(By.XPATH, "//div[@role='option' or contains(@class, 'option')]")
-            driver.execute_script("arguments[0].click();", option)
-            time.sleep(0.5)
-    except Exception as e:
-        print("Dropdown selection 1 handled or skipped:", e)
-        
-    try:
-        income_field = driver.find_element(By.NAME, "annualIncome")
-        income_field.click()
-        time.sleep(0.5)
-    except Exception as e:
-        print("Annual income field interaction fallback:", e)
-        
-    try:
-        dropdowns = driver.find_elements(By.XPATH, "//button[@role='combobox' or contains(@id, 'radix-')]")
-        if len(dropdowns) > 1:
-            driver.execute_script("arguments[0].click();", dropdowns[1])
-            time.sleep(0.5)
-            option = driver.find_element(By.XPATH, "//div[@role='option' or contains(@class, 'option')][2]")
-            driver.execute_script("arguments[0].click();", option)
-            time.sleep(0.5)
-    except Exception as e:
-        print("Dropdown selection 2 handled or skipped:", e)
+    # Click employment type dropdown (id: radix-:r1l:)
+    emp_dropdown = driver.find_element(By.ID, "radix-:r1l:")
+    driver.execute_script("arguments[0].click();", emp_dropdown)
+    time.sleep(0.5)
     
-    # Click Save button robustly
-    try:
-        save_btn = driver.find_element(By.XPATH, "//button[contains(., 'Save') or contains(text(), 'Save')]")
-        driver.execute_script("arguments[0].click();", save_btn)
-    except Exception as e:
-        print("Clicking save button failed, trying fallback:", e)
-        save_btn = driver.find_element(By.XPATH, "//div[@id='root']/div/div/div/main/section/div/div/div[2]/div/div/div[2]/div/div/div[2]/form/div/div[2]/button")
-        driver.execute_script("arguments[0].click();", save_btn)
+    # Select the first option in the dropdown
+    first_emp_option = driver.find_element(By.XPATH, "//div[@role='option' or contains(@class, 'option')]")
+    driver.execute_script("arguments[0].click();", first_emp_option)
+    time.sleep(0.5)
+    
+    # Click on annual income field (id: input-annual-income)
+    income_field = driver.find_element(By.ID, "input-annual-income")
+    income_field.click()
+    time.sleep(0.5)
+    income_field.send_keys(Keys.CONTROL + "a")
+    income_field.send_keys(Keys.BACKSPACE)
+    time.sleep(0.5)
+    income_field.send_keys("100000000")
+    time.sleep(1)
+    
+    # Click on any loans drop down (id: radix-:r1n:)
+    loans_dropdown = driver.find_element(By.ID, "radix-:r1n:")
+    driver.execute_script("arguments[0].click();", loans_dropdown)
+    time.sleep(0.5)
+    
+    # Select first option from dropdown
+    first_loans_option = driver.find_element(By.XPATH, "//div[@role='option' or contains(@class, 'option')]")
+    driver.execute_script("arguments[0].click();", first_loans_option)
+    time.sleep(0.5)
+    
+    # Click save button (id: button-save-finance)
+    save_btn = driver.find_element(By.ID, "button-save-finance")
+    driver.execute_script("arguments[0].click();", save_btn)
     
     # Wait for success toast message
     time.sleep(2)
@@ -75,3 +55,18 @@ def test_profile_finance_details(driver, base_url):
         print("Financial details saved successfully!")
     except Exception as e:
         print("Success toast check fallback or handled:", e)
+
+
+# with ids
+"""
+- From home page click on the profile icon (no id)
+- click on finance details tab (id: step-button-trovity-finance)
+- Click employment type dropdown (id: radix-:r1l:)
+- Slect the first option in the dropdown.
+- Click on annual income field (id: input-annual-income)
+- clear the field using crtl+a then backspace
+- enter 100000000
+- Click on any loans drop down (id: radix-:r1n:)
+- select first option from dropdown.
+- Click save button (id: button-save-finance)
+"""

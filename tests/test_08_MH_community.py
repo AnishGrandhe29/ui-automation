@@ -17,14 +17,9 @@ def test_MH_community(driver, base_url):
         driver.execute_script("arguments[0].click();", mental_health_card)
     time.sleep(3)
     
-    # 2. Click Community Link (Exact link=Community from Katalon screenshot)
-    try:
-        community_link = driver.find_element(By.LINK_TEXT, "Community")
-        driver.execute_script("arguments[0].click();", community_link)
-    except Exception as e:
-        print("Clicking community link fallback:", e)
-        community_link = driver.find_element(By.XPATH, "//*[contains(text(), 'Community')]")
-        driver.execute_script("arguments[0].click();", community_link)
+    # 2. Open community tab on sidebar (id: sidebar-nav-community)
+    community_link = driver.find_element(By.ID, "sidebar-nav-community")
+    driver.execute_script("arguments[0].click();", community_link)
     
     # Wait 2 seconds for redirect
     time.sleep(2)
@@ -34,3 +29,11 @@ def test_MH_community(driver, base_url):
     actual_url = driver.current_url
     print(f"Current URL after redirect: {actual_url}")
     assert actual_url == expected_url, f"Redirection failed. Expected: {expected_url}, Got: {actual_url}"
+
+
+# with ids
+"""
+- Click on mental health card (no id)
+- Open community tab on sidebar (id: sidebar-nav-community)
+- Wait for 2 sec and check url
+"""
