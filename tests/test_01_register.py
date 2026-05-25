@@ -4,6 +4,7 @@ import time
 import os
 import re
 from utils.csv_utils import CSVUtils
+from utils.config import Config
 
 def test_register(driver, base_url):
     driver.get(base_url)
@@ -38,11 +39,16 @@ def test_register(driver, base_url):
     if os.path.exists(seq_file):
         with open(seq_file, "r") as f:
             try:
-                seq = int(f.read().strip())
+                file_seq = int(f.read().strip())
+                # Sync with the env series. If prefix changed or stored seq is smaller than start series, use env series.
+                if str(file_seq)[:5] == str(Config.REG_MOBILE_START_SERIES)[:5] and file_seq >= Config.REG_MOBILE_START_SERIES:
+                    seq = file_seq
+                else:
+                    seq = Config.REG_MOBILE_START_SERIES
             except ValueError:
-                seq = 6992000013
+                seq = Config.REG_MOBILE_START_SERIES
     else:
-        seq = 6992000013
+        seq = Config.REG_MOBILE_START_SERIES
     
     # 3x Retry loop to handle mobile already exists collision
     registered_successfully = False

@@ -21,6 +21,7 @@ class Config:
     REG_FIRST_NAME = os.getenv("REG_FIRST_NAME", "Auto")
     REG_LAST_NAME = os.getenv("REG_LAST_NAME", "Test")
     REG_FINAL_PASSWORD = os.getenv("REG_FINAL_PASSWORD", "Test@123")
+    REG_MOBILE_START_SERIES = int(os.getenv("REG_MOBILE_START_SERIES", "6992000013"))
     
     BROWSER = os.getenv("BROWSER", "chrome")
     HEADLESS = os.getenv("HEADLESS", "false").lower() == "true"
