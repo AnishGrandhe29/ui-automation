@@ -15,7 +15,7 @@ pipeline {
     stages {
         stage('Initialize') {
             steps {
-                script {
+                script {--
                     echo "Starting Automation Pipeline..."
                     if (isUnix()) {
                         sh 'rm -rf allure-results allure-report'

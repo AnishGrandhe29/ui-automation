@@ -26,13 +26,13 @@ class MHCommunityPage(BasePage):
 
     @allure.step("Navigate to MH Community")
     def navigate_to_community(self, base_url: str):
-        self.driver.get(base_url)
-        # Try to find the MH card on the dashboard
+        # We assume we are already on home page and MH card has been clicked
+        # or we just click the sidebar link directly if we are in MH Dashboard
         try:
-            WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(self.MH_ZONE_LINK)).click()
-            WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(self.COMMUNITY_TAB)).click()
+            community_link = WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable((By.ID, "sidebar-nav-community")))
+            self.driver.execute_script("arguments[0].click();", community_link)
         except:
-            # Fallback to direct navigation
+            # Fallback
             self.driver.get(base_url.rstrip("/") + "/mentalhealth/community")
 
     @allure.step("Complete/Skip onboarding prologue")

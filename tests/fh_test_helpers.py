@@ -15,7 +15,6 @@ def js_click(driver, element):
         "arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});",
         element,
     )
-    time.sleep(0.5)
     driver.execute_script("arguments[0].click();", element)
 
 
@@ -66,10 +65,10 @@ def enter_financial_health(driver, base_url):
             ],
             timeout=8,
         )
-        time.sleep(3)
+        wait_for(driver, 10).until(EC.url_contains("financialhealth"))
     except Exception:
         driver.get(f"{base_url}/financialhealth")
-        time.sleep(3)
+        wait_for(driver, 10).until(EC.url_contains("financialhealth"))
 
 
 def open_my_policies(driver, base_url):
@@ -88,10 +87,10 @@ def open_my_policies(driver, base_url):
             ],
             timeout=8,
         )
-        time.sleep(3)
+        wait_for(driver, 10).until(EC.url_contains("my-policies"))
     except Exception:
         driver.get(f"{base_url}/financialhealth/my-policies")
-        time.sleep(4)
+        wait_for(driver, 10).until(EC.url_contains("my-policies"))
 
 
 def open_first_policy_details(driver, base_url):
@@ -125,7 +124,6 @@ def open_policy_tab(driver, tab_name):
         ],
         timeout=20,
     )
-    time.sleep(2)
 
 
 def open_endorsement_request(driver):
@@ -146,7 +144,6 @@ def open_endorsement_request(driver):
         ],
         timeout=20,
     )
-    time.sleep(1)
     try:
         wait_for(driver, 10).until(
             EC.presence_of_element_located(
@@ -160,7 +157,15 @@ def open_endorsement_request(driver):
     except Exception:
         # Some builds animate the first-step choices without role=dialog immediately.
         reliable_click(driver, request_button)
-        time.sleep(2)
+        wait_for(driver, 10).until(
+            EC.presence_of_element_located(
+                (
+                    By.XPATH,
+                    "//div[contains(., 'Raise a Request') "
+                    "or contains(., 'Policy Corrections') or contains(., 'Asset Details')]",
+                )
+            )
+        )
 
 
 def choose_endorsement_type(driver, preferred_text):
@@ -198,7 +203,6 @@ def choose_endorsement_type(driver, preferred_text):
             )
         )
     )
-    time.sleep(1)
 
 
 def select_first_dropdown_option(driver):
@@ -215,7 +219,6 @@ def select_first_dropdown_option(driver):
             timeout=5,
         )
         reliable_click(driver, dropdown)
-        time.sleep(1)
         click_first_visible(
             driver,
             [
@@ -228,7 +231,6 @@ def select_first_dropdown_option(driver):
             ],
             timeout=10,
         )
-        time.sleep(1)
     except Exception as exc:
         raise AssertionError(f"Could not select required policy details dropdown option: {exc}") from exc
 
@@ -297,4 +299,4 @@ def fill_endorsement_form(driver, new_value):
         timeout=10,
     )
     js_click(driver, submit_btn)
-    time.sleep(3)
+
